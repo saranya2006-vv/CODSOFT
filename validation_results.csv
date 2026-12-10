@@ -1,0 +1,8 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,[SYNTHETIC] Normal input (SYN_01),1,"1 [inputs: reset='0', enable='1', input_a='1', input_b='1']",PASS,inputs/synthetic_validation_cases.csv; evidence/validation_log.txt
+T02,[SYNTHETIC] Missing or empty input (SYN_02),ERROR:MISSING_INPUT,"ERROR:MISSING_INPUT (input_a) [inputs: reset='0', enable='1', input_a='', input_b='1']",PASS,inputs/synthetic_validation_cases.csv; evidence/validation_log.txt
+T03,[SYNTHETIC] Constraint violation (SYN_03),ERROR:INVALID_BINARY,"ERROR:INVALID_BINARY (reset='2') [inputs: reset='2', enable='1', input_a='1', input_b='1']",PASS,inputs/synthetic_validation_cases.csv; evidence/validation_log.txt
+T04,[SYNTHETIC] Normal input (reset override) (SYN_04),0,"0 [inputs: reset='1', enable='1', input_a='1', input_b='1']",PASS,inputs/synthetic_validation_cases.csv; evidence/validation_log.txt
+T05,[SYNTHETIC] Normal input (disabled) (SYN_05),0,"0 [inputs: reset='0', enable='0', input_a='1', input_b='1']",PASS,inputs/synthetic_validation_cases.csv; evidence/validation_log.txt
+T06,[SYNTHETIC] Constraint violation (non-numeric) (SYN_06),ERROR:INVALID_BINARY,"ERROR:INVALID_BINARY (input_a='X') [inputs: reset='0', enable='1', input_a='X', input_b='1']",PASS,inputs/synthetic_validation_cases.csv; evidence/validation_log.txt
+T07,Full 16-record practice dataset verification (T01-T16),16/16 exact matches,16/16 exact matches,PASS,inputs/practice-data.csv; outputs/truth_table.csv; evidence/validation_log.txt

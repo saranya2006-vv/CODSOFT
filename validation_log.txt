@@ -1,0 +1,32 @@
+=== SWYNEX VLSI Task 1 - Specify Logic: Python Verification Log ===
+Timestamp (UTC): 2026-12-10T13:04:36.778426+00:00
+Python Version : 3.14.0
+Platform       : Windows-11-10.0.26300-SP0
+
+--- Original Supplied File Integrity (SHA-256) ---
+  inputs\data-dictionary.csv             : eac9ee4d3af9d31a79a2847c61a8805a36bfbd99ae00968acf6a3953d7f672e7
+  inputs\practice-data.csv               : 2c3cc5626ea8f8bcdc7d1678011dccf015e9f2deb80d73d725d78f33e36e2d64
+  validation-template.csv                : 559469c6637a84f024cab3552f16cf0371316e75826635384aa369fcbcae8f7e
+  reference\learning-guide.pdf           : 292bef21557de451a2ca6af17fc0bbd490180a6de9da53ed0609feb16a04591a
+  reference\task-brief.pdf               : 3ca3e845cbed2fb1590783ee60ac081acd2776e8525d51abaf910281acfe9c72
+  reference\submission-checklist.pdf     : f6ba58875a9f7fc2d1b4178d36da92b95751836e88af5cad934ce776a999e300
+
+--- Synthetic Input File Integrity (SHA-256) ---
+  inputs\synthetic_validation_cases.csv  : 6a3455acc9117f1541cb0ab261f93b2729cca21e2718a2746169900b8cac71a2
+
+Loaded 16 records from inputs\practice-data.csv with fields ['case_id', 'reset', 'enable', 'input_a', 'input_b', 'expected_output'].
+Active minterms (expected_output == 1): ['m7']
+Derived logic equation                 : output = ~reset & enable & input_a & input_b
+
+Generated outputs\truth_table.csv (16 rows, 16/16 matches).
+
+Generated outputs\validation_results.csv (7 validation cases):
+  [PASS] T01 | [SYNTHETIC] Normal input (SYN_01) | expected=1 | observed=1 [inputs: reset='0', enable='1', input_a='1', input_b='1']
+  [PASS] T02 | [SYNTHETIC] Missing or empty input (SYN_02) | expected=ERROR:MISSING_INPUT | observed=ERROR:MISSING_INPUT (input_a) [inputs: reset='0', enable='1', input_a='', input_b='1']
+  [PASS] T03 | [SYNTHETIC] Constraint violation (SYN_03) | expected=ERROR:INVALID_BINARY | observed=ERROR:INVALID_BINARY (reset='2') [inputs: reset='2', enable='1', input_a='1', input_b='1']
+  [PASS] T04 | [SYNTHETIC] Normal input (reset override) (SYN_04) | expected=0 | observed=0 [inputs: reset='1', enable='1', input_a='1', input_b='1']
+  [PASS] T05 | [SYNTHETIC] Normal input (disabled) (SYN_05) | expected=0 | observed=0 [inputs: reset='0', enable='0', input_a='1', input_b='1']
+  [PASS] T06 | [SYNTHETIC] Constraint violation (non-numeric) (SYN_06) | expected=ERROR:INVALID_BINARY | observed=ERROR:INVALID_BINARY (input_a='X') [inputs: reset='0', enable='1', input_a='X', input_b='1']
+  [PASS] T07 | Full 16-record practice dataset verification (T01-T16) | expected=16/16 exact matches | observed=16/16 exact matches
+
+Overall Validation Status: ALL PASSED

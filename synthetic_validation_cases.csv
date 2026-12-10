@@ -1,0 +1,7 @@
+test_id,case_id,test_category,is_synthetic,reset,enable,input_a,input_b,expected_result,notes
+T01,SYN_01,Normal input,true,0,1,1,1,1,[SYNTHETIC] Normal valid active input: reset=0 enable=1 input_a=1 input_b=1 -> output=1
+T02,SYN_02,Missing or empty input,true,0,1,,1,ERROR:MISSING_INPUT,[SYNTHETIC] Missing/empty input_a field; program must detect and reject without silent replacement
+T03,SYN_03,Constraint violation,true,2,1,1,1,ERROR:INVALID_BINARY,[SYNTHETIC] Invalid binary value reset='2' (valid domain: {0, 1}); program must detect and reject
+T04,SYN_04,Normal input (reset override),true,1,1,1,1,0,[SYNTHETIC] Active-high reset=1 overrides enable=1 input_a=1 input_b=1 -> output=0
+T05,SYN_05,Normal input (disabled),true,0,0,1,1,0,[SYNTHETIC] Disabled enable=0 gates data inputs -> output=0
+T06,SYN_06,Constraint violation (non-numeric),true,0,1,X,1,ERROR:INVALID_BINARY,[SYNTHETIC] Unknown logic symbol 'X' in input_a violates strict binary domain {0, 1}
